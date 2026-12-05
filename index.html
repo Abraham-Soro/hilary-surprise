@@ -3,11 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pour Kone Safiatou Hilary ❤️</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>Kone Safiatou Hilary</title>
   <style>
+    :root {
+      --bg-dark: #14070e;
+      --card-bg: rgba(34, 10, 23, 0.92);
+      --accent: #ff2e74;
+      --accent-soft: #ff7aa8;
+      --text-main: #fff5f8;
+      --text-muted: #f3c4d4;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,492 +21,216 @@
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at center, #2b0918 0%, #120208 100%);
-      color: #fff;
       min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #380b22 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
       overflow-x: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
     }
 
-    /* ================= RIDEAU DE VELOURS ================= */
-    .curtain-container {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      pointer-events: none;
-    }
-
-    .curtain {
-      width: 50%;
-      height: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        #4a0418 0px,
-        #780828 22px,
-        #3a0212 44px
-      );
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
-      transition: transform 2.4s cubic-bezier(0.77, 0, 0.175, 1);
-      position: relative;
-    }
-
-    .curtain-left {
-      border-right: 3px solid #d4af37;
-    }
-
-    .curtain-right {
-      border-left: 3px solid #d4af37;
-    }
-
-    .curtain-container.open .curtain-left {
-      transform: translateX(-100%);
-    }
-
-    .curtain-container.open .curtain-right {
-      transform: translateX(100%);
-    }
-
-    /* ================= NOM SUR LE RIDEAU ================= */
-    .intro-name-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 105;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .container {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 122, 168, 0.25);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       text-align: center;
-      padding: 20px;
-      pointer-events: none;
-      transition: opacity 1.2s ease, transform 1.2s ease;
     }
 
-    .intro-name-overlay.fade-out {
-      opacity: 0;
-      transform: scale(1.08);
-    }
-
-    .intro-name-overlay h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 6vw, 4.5rem);
-      color: #f8e1a1;
-      text-shadow: 0 4px 25px rgba(212, 175, 55, 0.7), 0 2px 10px rgba(0, 0, 0, 0.9);
-      letter-spacing: 2px;
-      animation: pulseGlow 2s infinite alternate;
-    }
-
-    .intro-name-overlay p {
-      margin-top: 12px;
-      font-size: 1.1rem;
-      color: #ffd6e0;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    @keyframes pulseGlow {
-      from { transform: scale(0.98); text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
-      to { transform: scale(1.02); text-shadow: 0 0 35px rgba(248, 225, 161, 0.95); }
-    }
-
-    /* ================= SCÈNE 1 : LA DEMANDE ================= */
-    .proposal-card {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 1.2s ease, transform 1.2s ease;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 182, 193, 0.25);
-      border-radius: 28px;
-      padding: 45px 30px;
-      max-width: 650px;
-      width: 92%;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-      z-index: 10;
-    }
-
-    .proposal-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .her-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.8rem, 7vw, 4.2rem);
-      color: #ff8fa3;
-      margin-bottom: 10px;
-      text-shadow: 0 2px 15px rgba(255, 77, 109, 0.4);
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      color: var(--accent-soft);
+      margin-bottom: 14px;
+      text-shadow: 0 2px 16px rgba(255, 46, 116, 0.35);
     }
 
     .proposal-text {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .question {
       font-size: 1.15rem;
-      line-height: 1.7;
-      color: #ffe5ec;
-      margin-bottom: 35px;
-      font-weight: 300;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #ffffff;
     }
 
-    .buttons-wrapper {
+    .buttons {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      gap: 12px;
       justify-content: center;
-      gap: 20px;
-      min-height: 110px;
+      flex-wrap: wrap;
     }
 
-    .btn {
+    button {
       border: none;
-      border-radius: 50px;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 600;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     #yesBtn {
-      background: linear-gradient(135deg, #ff4d6d, #c9184a);
-      color: white;
-      font-size: 1.25rem;
-      padding: 16px 42px;
-      z-index: 20;
+      background: linear-gradient(135deg, #ff2e74, #ff6b9d);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 46, 116, 0.4);
     }
 
     #yesBtn:hover {
-      box-shadow: 0 12px 30px rgba(255, 77, 109, 0.65);
-      filter: brightness(1.08);
+      transform: scale(1.04);
     }
 
     #noBtn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffd6e0;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 1.05rem;
-      padding: 14px 30px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    #noBtn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    /* ================= SCÈNE 2 : DÉCLARATION & VIDÉOS ================= */
     .celebration-scene {
       display: none;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      min-height: 100vh;
-      padding: 40px 0 60px;
-      background: radial-gradient(circle at top, #4a0e2e 0%, #1a0310 65%, #0d0107 100%);
-      animation: fadeInScene 1.4s ease forwards;
-      z-index: 30;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 122, 168, 0.22);
     }
 
-    @keyframes fadeInScene {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    .celebration-scene.active {
+      display: block;
     }
 
-    .love-letter-box {
-      max-width: 780px;
-      width: 92%;
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(248, 225, 161, 0.35);
-      border-radius: 30px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
-      margin-bottom: 40px;
+    .uniform-stanza {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      margin-bottom: 14px;
     }
 
-    .love-letter-box h2 {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      color: #f8e1a1;
-      margin-bottom: 16px;
+    .uniform-poem {
+      font-style: italic;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--accent-soft);
+      margin-bottom: 18px;
     }
 
-    .love-letter-box p {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      line-height: 1.85;
-      color: #fff0f3;
-      margin-bottom: 12px;
-    }
-
-    .love-letter-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* ================= RUBAN DÉFILANT DE VIDÉOS ================= */
     .marquee-wrapper {
       width: 100%;
       overflow: hidden;
-      padding: 20px 0;
-      position: relative;
+      border-radius: 16px;
+      background: rgba(10, 3, 7, 0.65);
+      padding: 10px 0;
+      border: 1px solid rgba(255, 122, 168, 0.18);
     }
 
     .marquee-track {
       display: flex;
-      gap: 24px;
+      gap: 12px;
       width: max-content;
-      animation: scrollMarquee 26s linear infinite;
+      animation: scrollMarquee 28s linear infinite;
     }
 
-    .marquee-wrapper:hover .marquee-track {
+    .marquee-track:hover {
       animation-play-state: paused;
     }
 
     @keyframes scrollMarquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
     .media-card {
-      width: 260px;
-      height: 360px;
-      border-radius: 22px;
+      flex: 0 0 auto;
+      width: 155px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
       overflow: hidden;
-      border: 3px solid rgba(248, 225, 161, 0.5);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-      position: relative;
-      flex-shrink: 0;
-      background: #240714;
+      border: 1px solid rgba(255, 122, 168, 0.22);
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
     }
 
-    .media-card video,
-    .media-card img {
+    .media-card video {
       width: 100%;
-      height: 100%;
+      height: 220px;
       object-fit: cover;
       display: block;
-    }
-
-    .media-fallback {
-      padding: 20px;
-      text-align: center;
-      color: #ffd6e0;
-      font-size: 0.85rem;
-      line-height: 1.5;
+      background: #000;
     }
 
     .media-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 14px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
-      color: #ffe5ec;
-      font-size: 0.9rem;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
       text-align: center;
-      font-style: italic;
     }
-
-    /* Cœurs flottants */
-    .floating-heart {
-      position: fixed;
-      bottom: -30px;
-      font-size: 22px;
-      pointer-events: none;
-      animation: floatUp linear forwards;
-      z-index: 5;
-    }
-
-    @keyframes floatUp {
-      to {
-        transform: translateY(-110vh) rotate(25deg);
-        opacity: 0;
-      }
-    }
-    /* ... tes autres styles déjà présents ... */
-
-    .love-letter-box .uniform-stanza {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.02rem;
-      line-height: 1.5;
-      color: #fff0f3;
-      margin-bottom: 12px;
-    }
-
-    .love-letter-box .uniform-poem {
-      font-style: italic;
-      color: #f8e1a1;
-      margin-bottom: 0;
-    }
-  </style>
   </style>
 </head>
 <body>
-
-  <!-- RIDEAU DE VELOURS -->
-  <div class="curtain-container" id="curtainContainer">
-    <div class="curtain curtain-left"></div>
-    <div class="curtain curtain-right"></div>
-  </div>
-
-  <!-- NOM AFFICHÉ EN GRAND AU DÉPART -->
-  <div class="intro-name-overlay" id="introOverlay">
+  <main class="container">
     <h1>Kone Safiatou Hilary</h1>
-    <p>Une surprise spéciale t'attend...</p>
-  </div>
-
-  <!-- SCÈNE 1 : LA QUESTION + PIÈGE OUI/NON -->
-  <div class="proposal-card" id="proposalCard">
-    <div class="her-title">Kone Safiatou Hilary</div>
     <p class="proposal-text">
       Depuis que tu es entrée dans ma vie, chaque instant a une saveur particulière.
-      Ton sourire, ta douceur et ta présence illuminent mes journées.<br><br>
-      <strong>Veux-tu être ma copine ? ❤️</strong>
+      Ton sourire, ta douceur et ta présence illuminent mes journées.
     </p>
+    <p class="question">Veux-tu être ma copine ? ❤️</p>
 
-    <div class="buttons-wrapper">
-      <button class="btn" id="yesBtn">Oui ❤️</button>
-      <button class="btn" id="noBtn">Non</button>
+    <div class="buttons">
+      <button id="yesBtn" type="button">Oui ❤️</button>
+      <button id="noBtn" type="button">Réfléchis bien Hilary...</button>
     </div>
-  </div>
 
-  <!-- SCÈNE 2 : DÉCLARATION D'AMOUR + VIDÉOS EN DÉFILEMENT -->
-  <div class="celebration-scene" id="celebrationScene">
-    <div class="love-letter-box">
-  <h2 style="font-size: clamp(2.1rem, 4.5vw, 3rem); margin-bottom: 10px;">Tu as dit Oui ! ❤️</h2>
-  <p class="uniform-stanza">
-    Quand j'ai vu ton oui, mon souffle a coupé net,<br>
-    Un poids s'est envolé, mon cœur a pris son trait.<br>
-    Je ressens un grand calme, un vrai soulagement,<br>
-    Comme si tout s'alignait en un seul instant.<br>
-    J'ai le cœur qui bat fort, léger et apaisé,<br>
-    Heureux juste de savoir que tu as accepté. ✨
-  </p>
-  <p class="uniform-stanza uniform-poem">
-    Douce lumière qui s'éveille, <strong>Hilary</strong>,<br>
-    Tu fais briller mes nuits et mes matins aussi,<br>
-    Dans ton regard s'écrit tout ce que j'ai choisi,<br>
-    Un souffle d'infini, un doux élan joli,<br>
-    Mon cœur a trouvé paix quand ton nom a jailli,<br>
-    Pour toujours mon amour, je t'aime, <strong>Hilary</strong>. ✨
-  </p>
-</div>
+    <section id="celebrationScene" class="celebration-scene" aria-live="polite">
+      <p class="uniform-stanza">
+        Un poids s'est envolé, mon cœur a pris son trait.<br />
+        Je ressens un grand calme, un vrai soulagement,<br />
+        Comme si tout s'alignait en un seul instant.<br />
+        J'ai le cœur qui bat fort, léger et apaisé,<br />
+        Heureux juste de savoir que tu as accepté. ✨
+      </p>
 
-    <!-- RUBAN DE VIDÉOS DÉFILANT EN BOUCLE -->
-    <div class="marquee-wrapper">
-      <div class="marquee-track" id="marqueeTrack">
-        <!-- Les vidéos s'afficheront ici -->
+      <p class="uniform-poem">
+        Douce lumière qui s'éveille, Hilary,<br />
+        Tu fais briller mes nuits et mes matins aussi,<br />
+        Dans ton regard s'écrit tout ce que j'ai choisi,<br />
+        Un souffle d'infini, un doux élan joli,<br />
+        Mon cœur a trouvé paix quand ton nom a jailli,<br />
+        Pour toujours mon amour, je t'aime, Hilary. ✨
+      </p>
+
+      <div class="marquee-wrapper">
+        <div id="marqueeTrack" class="marquee-track"></div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
-    // 1. Animation d'ouverture du rideau au chargement
-    function openCurtainSequence() {
-      const introOverlay = document.getElementById('introOverlay');
-      const curtainContainer = document.getElementById('curtainContainer');
-      const proposalCard = document.getElementById('proposalCard');
-
-      setTimeout(() => {
-        if (introOverlay) introOverlay.classList.add('fade-out');
-        if (curtainContainer) curtainContainer.classList.add('open');
-      }, 2200);
-
-      setTimeout(() => {
-        if (proposalCard) proposalCard.classList.add('visible');
-      }, 3400);
-    }
-
-    window.addEventListener('DOMContentLoaded', openCurtainSequence);
-
-    // 2. Logique du piège sur les boutons Oui / Non
     const yesBtn = document.getElementById('yesBtn');
     const noBtn = document.getElementById('noBtn');
-    let noClickCount = 0;
-    let yesScale = 1;
-
-    const noMessages = [
-      "Tu es sûre ? 🥺",
-      "Réfléchis bien Hilary...",
-      "Regarde le bouton Oui 😉",
-      "Impossible de refuser !",
-      "Allez, clique sur Oui ❤️",
-      "Tu n'as plus le choix 😄"
-    ];
-
-    noBtn.addEventListener('click', () => {
-      noClickCount++;
-      yesScale += 0.45;
-      yesBtn.style.transform = `scale(${yesScale})`;
-      yesBtn.style.margin = `${noClickCount * 10}px`;
-
-      const msgIndex = Math.min(noClickCount - 1, noMessages.length - 1);
-      noBtn.textContent = noMessages[msgIndex];
-    });
-
-    // 3. Passage au décor final quand elle clique sur Oui
-    yesBtn.addEventListener('click', () => {
-      document.getElementById('proposalCard').style.display = 'none';
-      const celebration = document.getElementById('celebrationScene');
-      celebration.style.display = 'flex';
-      startHearts();
-      playRomanticMelody();
-      loadDefaultMedia();
-    });
-
-    // Petite mélodie douce au piano synthétisé
-    function playRomanticMelody() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
-        let step = 0;
-        setInterval(() => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = notes[step % notes.length];
-          gain.gain.setValueAtTime(0.05, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 1.15);
-          step++;
-        }, 650);
-      } catch (e) {}
-    }
-
-    // Cœurs flottants en arrière-plan
-    function startHearts() {
-      setInterval(() => {
-        const heart = document.createElement('div');
-        heart.classList.add('floating-heart');
-        heart.textContent = ['❤️', '💖', '✨', '🌹'][Math.floor(Math.random() * 4)];
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 6000);
-      }, 350);
-    }
-
-    // 4. Gestion des vidéos en défilement continu
+    const celebrationScene = document.getElementById('celebrationScene');
     const marqueeTrack = document.getElementById('marqueeTrack');
 
     const defaultVideos = [
-      { type: 'video', src: './WhatsApp Video 2026-12-05 at 00.50.44.mp4', caption: 'Mon plus beau sourire ❤️' },
-      { type: 'video', src: './WhatsApp Video 2026-12-05 at 00.51.02.mp4', caption: 'Toujours rayonnante ✨' },
-      { type: 'video', src: './WhatsApp Video 2026-12-05 at 00.51.40 (1).mp4', caption: 'Inoubliable Hilary 🌹' },
-      { type: 'video', src: './WhatsApp Video 2026-12-05 at 00.51.40.mp4', caption: 'Prunelle Hilary 🌹' },
-      { type: 'video', src: './WhatsApp Video 2026-12-05 at 00.52.28.mp4', caption: 'Amour de ma life 🌹' } ,
-      { type: 'video', src: './WhatsApp Video 2026-12-05 at 01.33.55.mp4', caption: ' Je pense beaucoup a toi ' }
+      { type: 'video', src: './video1.mp4', caption: 'Mon plus beau sourire ❤️' },
+      { type: 'video', src: './video2.mp4', caption: 'Toujours rayonnante ✨' },
+      { type: 'video', src: './video3.mp4', caption: 'Inoubliable Hilary 🌹' },
+      { type: 'video', src: './video4.mp4', caption: 'Prunelle Hilary 🌹' },
+      { type: 'video', src: './video5.mp4', caption: 'Amour de ma life 🌹' },
+      { type: 'video', src: './video6.mp4', caption: 'Je pense beaucoup à toi' }
     ];
 
     function renderMarqueeItems(items) {
@@ -511,10 +241,6 @@
         const card = document.createElement('div');
         card.className = 'media-card';
 
-        const cap = document.createElement('div');
-        cap.className = 'media-caption';
-        cap.textContent = item.caption;
-
         if (item.type === 'video') {
           const vid = document.createElement('video');
           vid.src = item.src;
@@ -522,30 +248,38 @@
           vid.loop = true;
           vid.muted = true;
           vid.playsInline = true;
-
-          vid.addEventListener('error', () => {
-            vid.remove();
-            const fallback = document.createElement('div');
-            fallback.className = 'media-fallback';
-            fallback.innerHTML = `🎬<br><strong>${item.src}</strong><br>Vérifie le nom ou le dossier du fichier`;
-            card.insertBefore(fallback, cap);
-          });
-
+          vid.preload = 'metadata';
           card.appendChild(vid);
-        } else {
-          const img = document.createElement('img');
-          img.src = item.src;
-          card.appendChild(img);
         }
 
+        const cap = document.createElement('div');
+        cap.className = 'media-caption';
+        cap.textContent = item.caption;
         card.appendChild(cap);
+
         marqueeTrack.appendChild(card);
       });
     }
-é&
-    function loadDefaultMedia() {
+
+    let noClickCount = 0;
+    const noMessages = [
+      'Réfléchis bien Hilary...',
+      'Vraiment sûre ? 🥺',
+      'Regarde bien le bouton Oui ❤️'
+    ];
+
+    noBtn.addEventListener('click', () => {
+      noClickCount++;
+      noBtn.textContent = noMessages[noClickCount % noMessages.length];
+      const currentScale = 1 + Math.min(noClickCount * 0.12, 0.45);
+      yesBtn.style.transform = `scale(${currentScale})`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      celebrationScene.classList.add('active');
       renderMarqueeItems(defaultVideos);
-    }
+      celebrationScene.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   </script>
 </body>
 </html>
